@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>FeeLeak: what do your Vagaro deals really cost? (preview)</title>
+<meta name="description" content="Paste your Vagaro Fill My Books / Daily Deals report and see fees, discounts, and how much came from clients you already had. Runs in your browser.">
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--bg:#fbfaf7;--card:#fff;--line:#e3e0d8;--accent:#0b6b5c;--warn:#8a4b00;--warnbg:#fff4e0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:0 20px 60px}
+.banner{background:#1d2433;color:#fff;text-align:center;padding:8px 12px;font-size:14px}
+h1{font-size:2rem;line-height:1.2;margin:32px 0 12px}
+h2{font-size:1.4rem;margin:40px 0 10px}
+h3{font-size:1.1rem;margin:22px 0 8px}
+.lede{font-size:1.15rem;color:#2c3446}
+.muted{color:var(--muted);font-size:.92rem}
+.privacy{background:#e8f4f1;border:1px solid #b9ddd5;border-radius:8px;padding:10px 14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+textarea,input[type=number],select{width:100%;font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #c9c5ba;border-radius:6px;padding:8px;background:#fff;color:var(--ink)}
+select{font-family:inherit}
+textarea{min-height:150px}
+#clients{min-height:80px}
+input[type=number]{max-width:140px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e9e6dc;color:var(--ink)}
+.btn.disabled,button:disabled{background:#b8b5ab;cursor:not-allowed}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+.card-label{font-size:.85rem;color:var(--muted)}
+.card-value{font-size:1.6rem;font-weight:700;margin:2px 0}
+.card-sub{font-size:.8rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3f1ea}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:#fff}
+blockquote p{margin:0 0 6px}
+blockquote footer{font-size:.85rem;color:var(--muted)}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+footer.site{margin-top:48px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+#example-note{background:#fff4e0;border:1px dashed #d79a3b;border-radius:6px;padding:8px 12px;margin-top:12px;font-weight:600}
+@media print{
+  body{background:#fff}.banner,header,#tool,#how,#reviews,#waitlist,#faq,footer.site,.no-print{display:none!important}
+  main{max-width:none;padding:0}#result{display:block!important;border:0}
+}
+</style>
+</head>
+<body>
+<div class="banner">PREVIEW. Not launched, not indexed. The waitlist is not connected yet.</div>
+<main>
+<header>
+<h1>What do your Vagaro deals really cost you?</h1>
+<p class="lede">Since November 2026, Vagaro takes <strong>20%</strong> of a deal booking from a new customer and <strong>5%</strong> from an existing one. Paste your Fill My Books / Daily Deals report and see the fees, the discount you gave away, and how much of it went to clients who were already yours.</p>
+<div class="privacy"><strong>Privacy:</strong> everything runs in your browser. What you paste is not uploaded, saved, or sent anywhere. There are no accounts, cookies, analytics, or third-party scripts on this page.</div>
+</header>
+
+<section id="tool" class="panel">
+<h2 style="margin-top:0">Check your report</h2>
+<p class="muted">In Vagaro, open Vera Fill My Books &rarr; Dashboard, pick a date range, open <em>Vera Acquired Customers</em> or <em>Existing Customers</em>, select the table on a computer and copy it. You can paste both reports one after the other. Columns Vagaro lists: Date, Customer, Appt Status, Item Sold, Service Provider, Revenue, Fee. Tab-separated text and CSV both work. Names are used only inside your browser.</p>
+<label for="report">1. Paste the report</label>
+<textarea id="report" spellcheck="false" placeholder="Date&#9;Customer&#9;Appt Status&#9;Item Sold&#9;Service Provider&#9;Revenue&#9;Fee"></textarea>
+<label for="discount">2. Your deal discount, % (optional)</label>
+<input id="discount" type="number" min="0" max="99" step="1" placeholder="e.g. 20">
+<label for="clients">3. Your client list, names only (optional)</label>
+<textarea id="clients" spellcheck="false" placeholder="One name per line, e.g. Jane Smith. Used to check 20% New Customer rows against people who were already your clients."></textarea>
+<div class="row">
+<button id="analyze-btn" type="button">Show what my deals cost</button>
+<select id="example-select" aria-label="Example"></select>
+<button id="example-btn" type="button" class="secondary">Load example</button>
+<button id="clear-btn" type="button" class="secondary">Clear</button>
+</div>
+<p id="example-note" hidden></p>
+</section>
+
+<section id="result" class="panel" hidden aria-live="polite"></section>
+<div class="row no-print"><button id="print-btn" type="button" class="secondary" hidden>Print / save as PDF</button></div>
+
+<section id="how">
+<h2>What Vagaro says about the fee</h2>
+<p>From Vagaro's help pages (<a href="https://support.vagaro.com/hc/en-us/articles/50989342005659-Changes-to-Get-Featured-and-Daily-Deals" rel="noopener">fees explained</a>, dated Nov 9, 2026, and <a href="https://support.vagaro.com/hc/en-us/articles/58206479484443-Track-Vera-Fill-My-Books-Fees-and-Revenue" rel="noopener">tracking fees and revenue</a>, dated Nov 5, 2026; both read on Dec 14, 2026):</p>
+<ul>
+<li>A fee applies only when a customer books or buys using a Daily Deal or a Vera Fill My Books deal, including deals you created yourself. Bookings without a deal have no fee.</li>
+<li>The rate is 20% for a new customer and 5% for an existing one. It is taken from the deposit the customer pays when booking online.</li>
+<li>The fee is calculated on the price after discounts and applies to the whole cart (services, classes, memberships, packages), including items not in the deal. Products, taxes, tips and gift cards are not included.</li>
+<li>Vagaro decides new vs. existing by checking your customer list. If a returning customer books with a different email or account, Vagaro asks whether they have visited before.</li>
+<li>Vagaro's own dashboard shows each sale's fee, and its Sales Summary shows total fees. What it does not show, as far as the help pages say, is how much of your deal revenue came from returning clients or what a truly new client cost you after the discount.</li>
+<li>Vagaro says a promo code gives an online discount with no deal fee, and that you can deactivate deals or turn off Fill My Books to stop fees.</li>
+</ul>
+</section>
+
+<section id="reviews">
+<h2>What salon owners are saying</h2>
+<p class="muted">Two public App Store reviews of the Vagaro Pro app, quoted word for word (excerpts, as saved on Dec 13, 2026). They are not testimonials for FeeLeak, and I have not verified the reviewers' claims.</p>
+<blockquote><p>“Fees keep increasing — I have been a customer for years and have loved Vagaro but they have continued to keep increasing their fees. And just found out they were starting to charge for existing client’s appointments that were booking through daily deals, a service that used to be free to use. Clients continue to complain about glitches with Vagaro, I experience glitches with Vagaro, and Vera was causing so many booking disasters on top of it and then they have the nerve to take a commission of it as well? I am extremely upset with their services and feel like I have been scammed by their hidden fees and constant rising cost.”</p><footer>Brandon M. Wright, 2026-11-25. <a href="https://apps.apple.com/us/app/id346778559?see-all=reviews" rel="noopener">Vagaro Pro reviews, US App Store</a> (excerpt of review 14833814396)</footer></blockquote>
+<blockquote><p>“Horrible — The updates made this year made Vagaro more expensive then they lead on and slows business down drastically! I’ve used Vagaro since 2021 and I’m switching! If you create a deal that you want customers to see when they book online, Vagaro takes 5-20%!! Even if you have their marketing turned off and even if the booking comes from social media or Google.”</p><footer>Sportlo, 2026-12-08. <a href="https://apps.apple.com/us/app/id346778559?see-all=reviews" rel="noopener">Vagaro Pro reviews, US App Store</a> (excerpt of review 14887317905)</footer></blockquote>
+</section>
+
+<section id="waitlist" class="panel">
+<h2 style="margin-top:0">Want a PDF report and a draft message to Vagaro?</h2>
+<p>This free page shows the numbers. A version that makes a printable PDF and a draft dispute message for rows that look misbilled is not built yet. If that would be useful, join the list and you'll get one email when it is ready. No price has been set.</p>
+<div id="waitlist-body"></div>
+</section>
+
+<section id="faq">
+<h2>Questions</h2>
+<details><summary>Does my data leave my computer?</summary><p>No. The page parses and calculates in your browser only. It makes no network requests (the page's security policy blocks them) and stores nothing. Closing the tab clears it. The waitlist, when it is connected, is separate and only collects the email address you choose to send.</p></details>
+<details><summary>How accurate is it?</summary><p>It does arithmetic on what you paste. Where the Fee column shows a rate (like 20% New Customer), the dollar fee is computed as rate &times; Revenue, which can overstate it when the checkout included products. The discount figure is an estimate from the % you enter. Compare the totals with Vagaro's Sales Summary. It has been tested on made-up examples built from Vagaro's documented columns, not yet on a real report.</p></details>
+<details><summary>Is the "on your client list" flag proof of a wrong charge?</summary><p>No. It is a lead to check with Vagaro support. The client may have been added after the booking, or two people may share a name.</p></details>
+<details><summary>Who is behind this?</summary><p>An independent preview test. It is not made by, sponsored by, or affiliated with Vagaro, Inc. "Vagaro" and "Vera" are names of their owner, used here only to describe what the report is.</p></details>
+</section>
+
+<footer class="site">
+<p>FeeLeak preview, Dec 2026. Estimates only; not financial, tax or legal advice. The example reports on this page use made-up numbers and names, labelled "example data".</p>
+</footer>
+</main>
+<script src="feeleak.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
